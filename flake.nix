@@ -2,6 +2,8 @@
   description = "@jisantuc home manager flake";
 
   inputs = {
+    mastui.url = "github:kimusan/mastui";
+
     nixpkgs.url = "nixpkgs/nixos-26.05";
 
     home-manager.url = "github:nix-community/home-manager/release-26.05";
@@ -15,6 +17,7 @@
       nixpkgs,
       home-manager,
       flake-utils,
+      mastui,
       ...
     }:
 
@@ -33,6 +36,7 @@
       in
       {
         overlays.default = final: prev: {
+          mastui = mastui.packages.${system}.default;
         };
         devShells.default = pkgs.mkShell {
           packages = [ pkgs.bash ];

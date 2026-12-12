@@ -16,6 +16,11 @@ let
     pkgs.sioyek
   ];
 
+  nonMacUtilities = pkgs.lib.optionals (!pkgs.stdenv.isDarwin) [
+    # Mastodon TUI
+    pkgs.mastui
+  ];
+
   shellUtilities = [
     # general-purpose fuzzy finder
     pkgs.fzf
@@ -33,6 +38,8 @@ let
     pkgs.ripgrep
     # view full file tree under cwd with tree
     pkgs.tree
+    # Matrix TUI
+    pkgs.iamb
   ];
 
   systemUtilities = [
@@ -166,7 +173,6 @@ in
         inherit pkgs treesitterGrammars;
       };
 
-      # Apparently not doing anything for rest-nvim! 🤔
       extraLuaPackages = (
         ps: [
           ps.mimetypes
@@ -217,7 +223,8 @@ in
 
   fonts.fontconfig.enable = true;
 
-  home.packages = shellUtilities ++ systemUtilities ++ ourobouros ++ patchedFonts ++ macUtilities;
+  home.packages =
+    shellUtilities ++ systemUtilities ++ ourobouros ++ patchedFonts ++ macUtilities ++ nonMacUtilities;
 }
 // ((import services/systemd.nix) { inherit pkgs; })
 // ((import services/launchd.nix) { inherit config; })
