@@ -33,6 +33,10 @@ let
     pkgs.ripgrep
     # view full file tree under cwd with tree
     pkgs.tree
+    # Mastodon TUI
+    pkgs.mastui
+    # Matrix TUI
+    pkgs.iamb
   ];
 
   systemUtilities = [

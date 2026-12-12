@@ -37,6 +37,24 @@
         "type": "github"
       }
     },
+    "mastui": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_2"
+      },
+      "locked": {
+        "lastModified": 1790970929,
+        "narHash": "sha256-JvXVdWO/qdOiRjm99giREmOm66BcmapqZjIilf5HDRY=",
+        "owner": "kimusan",
+        "repo": "mastui",
+        "rev": "142f7969a50e8d67026b33c7e1f86eec37420de9",
+        "type": "github"
+      },
+      "original": {
+        "owner": "kimusan",
+        "repo": "mastui",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1794872590,
@@ -55,6 +73,22 @@
     },
     "nixpkgs_2": {
       "locked": {
+        "lastModified": 1787498568,
+        "narHash": "sha256-9i/VTdusq/+NM/tz+J1Re+ojkMB8MBf0QshnYfzHz30=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "56c02bc00adcf003215cc4bd996d6efaf4cff188",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_3": {
+      "locked": {
         "lastModified": 1796799557,
         "narHash": "sha256-T2pT/ISkJj2cLOrETIO63c8Jy2ybw+uZMlVkKvxji30=",
         "rev": "1a679097240bd2402722c2ee3340320ee9b770c5",
@@ -71,7 +105,8 @@
       "inputs": {
         "flake-utils": "flake-utils",
         "home-manager": "home-manager",
-        "nixpkgs": "nixpkgs_2"
+        "mastui": "mastui",
+        "nixpkgs": "nixpkgs_3"
       }
     },
     "systems": {
