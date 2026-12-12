@@ -7,8 +7,6 @@
     home-manager.url = "github:nix-community/home-manager/release-26.05";
 
     flake-utils.url = "github:numtide/flake-utils";
-
-    tmmpr.url = "github:tanciaku/tmmpr";
   };
 
   outputs =
@@ -17,7 +15,6 @@
       nixpkgs,
       home-manager,
       flake-utils,
-      tmmpr,
       ...
     }:
 
@@ -36,7 +33,6 @@
       in
       {
         overlays.default = final: prev: {
-          tmmpr = tmmpr.packages.${system}.default;
         };
         devShells.default = pkgs.mkShell {
           packages = [ pkgs.bash ];
