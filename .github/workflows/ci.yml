@@ -34,3 +34,6 @@ jobs:
         extra_nix_config: |
           access-tokens = github.com=${{ secrets.GITHUB_TOKEN }}
     - run: ./scripts/test ${{ runner.os }}-x86
+      if: ${{ matrix.os == 'ubuntu-latest' }}
+    - run: ./scripts/test ${{ runner.os }}-arm
+      if: ${{ matrix.os == 'macos-latest' }}
